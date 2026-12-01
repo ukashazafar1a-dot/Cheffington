@@ -146,8 +146,8 @@ const AddListing = () => {
             Submitted for <span className="text-[#FF8400]">Review</span>
           </h1>
           <p className="subtitle mb-8 max-w-2xl mx-auto">
-            Thanks — your establishment was sent to our team. You can review it
-            after it is published.
+            Thanks — Your establishment was sent to our team. Chefs will be
+            able to review it after it is published!
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button title="Back to Review" href="/review" />

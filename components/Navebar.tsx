@@ -79,7 +79,7 @@ export default function Navbar() {
     { name: "JOIN", url: "/join", chefsOnly: false },
     { name: "ABOUT", url: "/about", chefsOnly: false },
     { name: "REVIEW", url: "/review", chefsOnly: true },
-    { name: "ADD LISTING", url: "/add-listing", chefsOnly: true },
+    { name: "ADD LISTING", url: "/add-listing", chefsOnly: false },
     { name: "RESTAURANTS", url: "/restaurants", chefsOnly: false },
     { name: "CLAIM RESTAURANT", url: "/claim-a-restaurant", chefsOnly: false },
     { name: "ADVERTISE", url: "/advertising", chefsOnly: false },
@@ -91,7 +91,7 @@ export default function Navbar() {
   const [chefSession, setChefSession] = useState<ChefNavSession | null>(null);
 
   const isChefAccount = chefSession?.applicationType !== "business_owner";
-  // Owners can leave reviews; ADD LISTING stays chef-oriented (owner dashboard covers listings).
+  // Owners can leave reviews. ADD LISTING is public; owner restaurants stay in the owner dashboard.
   const navLinks = isLoggedIn
     ? allNavLinks.filter((item) => {
         if (item.name === "REVIEW") return true;
