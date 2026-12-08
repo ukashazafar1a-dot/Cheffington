@@ -40,7 +40,7 @@ export default function SearchFiltersForm({
 
         <div className="flex flex-col space-y-2">
           <label className="form-search-label" htmlFor="search-chef">
-            Chef
+            Chef/Restaurant
           </label>
           <input
             id="search-chef"

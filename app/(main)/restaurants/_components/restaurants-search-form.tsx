@@ -63,7 +63,7 @@ export default function RestaurantsSearchForm({
 
         <div className="flex flex-col space-y-2">
           <label className="form-search-label" htmlFor="restaurants-chef">
-            Chef
+            Chef/Restaurant
           </label>
           <input
             id="restaurants-chef"

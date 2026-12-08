@@ -358,7 +358,7 @@ export default async function RestaurantsPage({ searchParams }: Props) {
               {hasNearCoords
                 ? `No restaurants within ${NEAR_ME_RADIUS_MILES} miles`
                 : chefQuery.length >= 2
-                  ? "No chefs match that name"
+                  ? "No chefs match that search"
                   : hasSearchFilters
                     ? "No restaurants match your search"
                     : "No restaurants published yet"}
@@ -367,7 +367,7 @@ export default async function RestaurantsPage({ searchParams }: Props) {
               {hasNearCoords
                 ? "Try turning off Near me or adjust your search filters."
                 : chefQuery.length >= 2
-                  ? "Chefs appear in search after their application is approved. Try the first or last name."
+                  ? "Chefs appear in search after their application is approved. Try a chef name or a restaurant they are associated with."
                   : hasSearchFilters
                     ? "Try a different name, cuisine, city/state, or chef."
                     : "Check back soon for new listings."}

@@ -42,7 +42,7 @@ const Search = () => {
             </div>
             <div className="flex flex-col space-y-2">
               <label className="form-search-label" htmlFor="about-chef">
-                Chef
+                Chef/Restaurant
               </label>
               <input
                 id="about-chef"
