@@ -34,6 +34,7 @@ export type ChefProfile = {
     cuisine?: string;
     status?: string;
     images?: string[];
+    searchHeroUrl?: string;
   }>;
 };
 

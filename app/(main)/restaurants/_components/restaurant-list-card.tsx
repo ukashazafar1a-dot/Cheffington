@@ -14,6 +14,7 @@ import {
   formatRestaurantAddress,
   formatDistanceMiles,
 } from "@/lib/restaurant-location";
+import { restaurantSearchHero } from "@/lib/restaurant-heroes";
 
 function locationLine(restaurant: PublicRestaurant) {
   return [restaurant.city, restaurant.state].filter(Boolean).join(", ");
@@ -55,7 +56,7 @@ export default function RestaurantListCard({
   distanceKm?: number;
   sponsored?: boolean;
 }) {
-  const thumb = restaurant.images?.[0];
+  const thumb = restaurantSearchHero(restaurant);
   const address = formatRestaurantAddress(restaurant);
   const location = locationLine(restaurant);
   const websiteHref = toExternalHref(restaurant.website);

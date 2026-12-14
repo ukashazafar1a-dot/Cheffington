@@ -440,6 +440,7 @@ export type PublicChef = {
     state?: string;
     cuisine?: string;
     images?: string[];
+    searchHeroUrl?: string;
   }[];
   ownedRestaurants?: {
     _id: string;
@@ -448,6 +449,7 @@ export type PublicChef = {
     state?: string;
     cuisine?: string;
     images?: string[];
+    searchHeroUrl?: string;
   }[];
   relatedRestaurantIds?: string[];
   reviews?: {

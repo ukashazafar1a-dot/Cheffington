@@ -566,7 +566,7 @@ const JoinToCreateProfileForm = () => {
                 {isChef ? (
                   <div className="mb-10">
                     <label className="form-label">
-                      Professional / Business Email (optional if you upload proof)
+                      Professional / Business Email
                     </label>
                     <input
                       type="email"

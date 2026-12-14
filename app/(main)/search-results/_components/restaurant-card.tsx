@@ -4,13 +4,14 @@ import Link from "next/link";
 import ChefReviewCountBadge from "@/components/ChefReviewCountBadge";
 import type { PublicRestaurant } from "@/types/restaurant";
 import { formatRestaurantAddress } from "@/lib/filter-restaurants";
+import { restaurantSearchHero } from "@/lib/restaurant-heroes";
 
 export default function RestaurantCard({
   restaurant,
 }: {
   restaurant: PublicRestaurant;
 }) {
-  const thumb = restaurant.images?.[0];
+  const thumb = restaurantSearchHero(restaurant);
   const address = formatRestaurantAddress(restaurant);
 
   return (

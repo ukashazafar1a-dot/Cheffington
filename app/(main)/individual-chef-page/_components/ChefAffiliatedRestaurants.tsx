@@ -10,6 +10,7 @@ import {
   type ChefProfile,
 } from "@/types/chef";
 import type { PublicRestaurant } from "@/types/restaurant";
+import { restaurantSearchHero } from "@/lib/restaurant-heroes";
 
 const OWNER_APP_URL =
   process.env.NEXT_PUBLIC_OWNER_APP_URL ?? "http://localhost:3002";
@@ -104,7 +105,7 @@ export default function ChefAffiliatedRestaurants({
       <h2 className="subtitle mb-4">Restaurants</h2>
       <div className="space-y-3">
         {ownedRestaurants.map((restaurant) => {
-          const thumb = restaurant.images?.[0];
+          const thumb = restaurantSearchHero(restaurant);
           const location = [restaurant.city, restaurant.state]
             .filter(Boolean)
             .join(", ");
@@ -172,7 +173,7 @@ export default function ChefAffiliatedRestaurants({
         })}
 
         {affiliated.map((restaurant) => {
-          const thumb = restaurant.images?.[0];
+          const thumb = restaurantSearchHero(restaurant);
           const location = [restaurant.city, restaurant.state]
             .filter(Boolean)
             .join(", ");

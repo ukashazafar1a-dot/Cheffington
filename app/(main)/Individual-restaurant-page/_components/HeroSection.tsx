@@ -1,4 +1,5 @@
 import type { PublicRestaurant } from "@/types/restaurant";
+import { restaurantPageHero } from "@/lib/restaurant-heroes";
 import RestaurantsImages from "./RestaurantsImages";
 import RestaurantsDetails from "./RestaurantsDetails";
 import RestaurantHeroCover from "./RestaurantHeroCover";
@@ -8,7 +9,7 @@ type Props = { restaurant?: PublicRestaurant };
 
 const HeroSection = ({ restaurant }: Props) => {
   if (restaurant) {
-    const coverImageUrl = restaurant.images?.[0];
+    const coverImageUrl = restaurantPageHero(restaurant) || undefined;
 
     return (
       <div>

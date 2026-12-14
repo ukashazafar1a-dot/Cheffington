@@ -5,6 +5,7 @@ import AdSlot from "@/components/AdSlot";
 import ChefReviewCard from "@/app/(main)/_components/ChefReviewCard";
 import { SITE_AD_SLOTS } from "@/lib/ad-slot-keys";
 import { getPublicChef } from "@/lib/api-client";
+import { restaurantSearchHero } from "@/lib/restaurant-heroes";
 import {
   displayWebsiteLabel,
   formatChefFullName,
@@ -21,6 +22,7 @@ type ProfileRestaurant = {
   state?: string;
   cuisine?: string;
   images?: string[];
+  searchHeroUrl?: string;
 };
 
 function SocialLink({ href, label }: { href?: string; label: string }) {
@@ -55,7 +57,7 @@ function RestaurantRow({
   restaurant: ProfileRestaurant;
   badge: string;
 }) {
-  const thumb = restaurant.images?.[0];
+  const thumb = restaurantSearchHero(restaurant);
   const location = [restaurant.city, restaurant.state].filter(Boolean).join(", ");
 
   return (

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ChefReviewCountBadge from "@/components/ChefReviewCountBadge";
 import type { PublicRestaurant } from "@/types/restaurant";
+import { restaurantSearchHero } from "@/lib/restaurant-heroes";
 
 function formatLocation(r: PublicRestaurant) {
   const parts = [r.city, r.state].filter(Boolean);
@@ -12,7 +13,7 @@ export default function FeaturedRestaurantCard({
 }: {
   restaurant: PublicRestaurant;
 }) {
-  const thumb = restaurant.images?.[0];
+  const thumb = restaurantSearchHero(restaurant);
 
   return (
     <Link

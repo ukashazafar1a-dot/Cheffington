@@ -25,6 +25,8 @@ export interface PublicRestaurant {
   geocodePrecision?: "exact" | "city" | "region" | "none";
   images?: string[];
   logoUrl?: string;
+  pageHeroUrl?: string;
+  searchHeroUrl?: string;
   contentSections?: ContentSection[];
   createdAt?: string;
   updatedAt?: string;

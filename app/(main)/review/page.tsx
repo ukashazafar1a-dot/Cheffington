@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getPublishedRestaurants } from "@/lib/api-client";
 import type { PublicRestaurant } from "@/types/restaurant";
+import { restaurantSearchHero } from "@/lib/restaurant-heroes";
 
 function matchesRestaurantQuery(restaurant: PublicRestaurant, query: string) {
   const q = query.trim().toLowerCase();
@@ -224,7 +225,7 @@ export default function RestaurantSearch() {
                   </p>
                   <ul className="space-y-4">
                     {searchResults.map((restaurant) => {
-                      const thumb = restaurant.images?.[0];
+                      const thumb = restaurantSearchHero(restaurant);
                       const location = locationLabel(restaurant);
                       return (
                         <li
