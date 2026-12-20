@@ -238,7 +238,7 @@ const JoinToCreateProfileForm = () => {
                   isChef ? "bg-[#FF8400] text-black" : "bg-white hover:bg-gray-50"
                 }`}
               >
-                Join as Chef
+                Join as Chef/Pro
               </button>
               <button
                 type="button"
