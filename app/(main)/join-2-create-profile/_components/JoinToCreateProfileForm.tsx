@@ -17,6 +17,19 @@ import {
   type ApplicationType,
 } from "@/lib/api-client";
 
+function isLinkedInProfileUrl(value: string) {
+  const raw = value.trim();
+  if (!raw) return false;
+  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const url = new URL(withProtocol);
+    const host = url.hostname.replace(/^www\./i, "").toLowerCase();
+    return host === "linkedin.com" || host.endsWith(".linkedin.com");
+  } catch {
+    return false;
+  }
+}
+
 const initialForm = {
   applicationType: "chef" as ApplicationType,
   firstName: "",
@@ -40,6 +53,8 @@ const initialForm = {
   zipCode: "",
   country: "",
   professionalEmail: "",
+  linkedinUrl: "",
+  credentialNotes: "",
   professionalProof: "",
   printFirstName: "",
   printLastName: "",
@@ -124,6 +139,8 @@ const JoinToCreateProfileForm = () => {
       if (isOwner || isPublic) {
         delete (payload as { jobTitle?: string }).jobTitle;
         delete (payload as { professionalEmail?: string }).professionalEmail;
+        delete (payload as { linkedinUrl?: string }).linkedinUrl;
+        delete (payload as { credentialNotes?: string }).credentialNotes;
       }
       if (isPublic) {
         delete (payload as { professionalProof?: string }).professionalProof;
@@ -141,12 +158,19 @@ const JoinToCreateProfileForm = () => {
       const hasProfessionalEmail = Boolean(
         String(formData.professionalEmail || "").trim()
       );
+      const linkedinUrl = String(formData.linkedinUrl || "").trim();
+      const hasLinkedIn = Boolean(linkedinUrl);
 
       if (isChef) {
-        if (!hasProfessionalEmail && !hasProofUpload) {
+        if (!hasProfessionalEmail && !hasProofUpload && !hasLinkedIn) {
           toast.error(
-            "Provide a professional/business email or upload proof of employment"
+            "Provide a professional/business email, a LinkedIn profile, or upload proof of employment"
           );
+          setLoading(false);
+          return;
+        }
+        if (hasLinkedIn && !isLinkedInProfileUrl(linkedinUrl)) {
+          toast.error("Enter a valid LinkedIn profile URL");
           setLoading(false);
           return;
         }
@@ -577,9 +601,23 @@ const JoinToCreateProfileForm = () => {
                       onChange={handleChange}
                     />
                     <p className="mt-2 text-sm text-gray-600">
-                      Prefer a work/business email. Don&apos;t have one? Upload proof
-                      of employment below instead.
+                      Provide one of these: a work email, a LinkedIn profile, or
+                      proof of employment.
                     </p>
+                  </div>
+                ) : null}
+
+                {isChef ? (
+                  <div className="mb-10">
+                    <label className="form-label">LinkedIn Profile</label>
+                    <input
+                      type="text"
+                      name="linkedinUrl"
+                      value={formData.linkedinUrl}
+                      placeholder="https://www.linkedin.com/in/your-name"
+                      className="input-field"
+                      onChange={handleChange}
+                    />
                   </div>
                 ) : null}
 
@@ -589,12 +627,14 @@ const JoinToCreateProfileForm = () => {
                       ? "Business Verification Documents"
                       : "Upload Proof of Employment"}{" "}
                     — documents and images (up to {APPLICATION_DOC_MAX_FILES})
-                    {isChef ? " (optional if you enter a professional email)" : ""}
+                    {isChef
+                      ? " (optional if you enter a work email or LinkedIn)"
+                      : ""}
                   </label>
                   {isChef ? (
                     <p className="mb-3 text-sm text-gray-600">
-                      Don&apos;t have a professional email? Just upload a pay stub or
-                      proof of employment here!
+                      Don&apos;t have a work email or LinkedIn? Upload a pay stub or
+                      proof of employment here.
                     </p>
                   ) : null}
                   <input
@@ -671,6 +711,25 @@ const JoinToCreateProfileForm = () => {
                     <p className="text-sm mt-2 text-red-600">{proofUploadError}</p>
                   ) : null}
                 </div>
+
+                {isChef ? (
+                  <div className="mb-10">
+                    <label className="form-label">Notes (optional)</label>
+                    <textarea
+                      name="credentialNotes"
+                      value={formData.credentialNotes}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          credentialNotes: e.target.value,
+                        }))
+                      }
+                      className="input-field min-h-28"
+                      maxLength={2000}
+                      placeholder="Anything else we should know about your work?"
+                    />
+                  </div>
+                ) : null}
               </>
             )}
 
