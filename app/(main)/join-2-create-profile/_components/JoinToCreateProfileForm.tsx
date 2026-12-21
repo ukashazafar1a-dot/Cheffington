@@ -590,7 +590,8 @@ const JoinToCreateProfileForm = () => {
                 {isChef ? (
                   <div className="mb-10">
                     <label className="form-label">
-                      Professional / Business Email
+                      Professional / Business Email (choose this, or LinkedIn, or
+                      proof of employment)
                     </label>
                     <input
                       type="email"
@@ -609,7 +610,10 @@ const JoinToCreateProfileForm = () => {
 
                 {isChef ? (
                   <div className="mb-10">
-                    <label className="form-label">LinkedIn Profile</label>
+                    <label className="form-label">
+                      LinkedIn Profile (choose this, or a work email, or proof of
+                      employment)
+                    </label>
                     <input
                       type="text"
                       name="linkedinUrl"
@@ -628,7 +632,7 @@ const JoinToCreateProfileForm = () => {
                       : "Upload Proof of Employment"}{" "}
                     — documents and images (up to {APPLICATION_DOC_MAX_FILES})
                     {isChef
-                      ? " (optional if you enter a work email or LinkedIn)"
+                      ? " (choose this, or a work email, or LinkedIn)"
                       : ""}
                   </label>
                   {isChef ? (
