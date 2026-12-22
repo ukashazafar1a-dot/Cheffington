@@ -411,7 +411,7 @@ const JoinToCreateProfileForm = () => {
                       ? "Business / Restaurant Name"
                       : isPublic
                         ? "Organization (optional)"
-                        : "Current Restaurant"}
+                        : "Current Restaurant or Business"}
                   </label>
                   <input
                     type="text"
@@ -524,7 +524,7 @@ const JoinToCreateProfileForm = () => {
                   ? "Business Address"
                   : isPublic
                     ? "Your Address"
-                    : "Restaurant Address"}
+                    : "Restaurant Address (optional)"}
               </label>
 
               <input
@@ -534,7 +534,7 @@ const JoinToCreateProfileForm = () => {
                 placeholder="Address Line 1"
                 className="input-field"
                 onChange={handleChange}
-                required
+                required={!isChef}
               />
 
               <input
@@ -553,7 +553,7 @@ const JoinToCreateProfileForm = () => {
                   placeholder="City"
                   className="input-field"
                   onChange={handleChange}
-                  required
+                  required={!isChef}
                 />
                 <input
                   name="state"
@@ -561,7 +561,7 @@ const JoinToCreateProfileForm = () => {
                   placeholder="State"
                   className="input-field"
                   onChange={handleChange}
-                  required
+                  required={!isChef}
                 />
               </div>
 
@@ -572,7 +572,7 @@ const JoinToCreateProfileForm = () => {
                   placeholder="Zip Code"
                   className="input-field"
                   onChange={handleChange}
-                  required
+                  required={!isChef}
                 />
                 <input
                   name="country"
@@ -580,7 +580,7 @@ const JoinToCreateProfileForm = () => {
                   placeholder="Country"
                   className="input-field"
                   onChange={handleChange}
-                  required
+                  required={!isChef}
                 />
               </div>
             </div>
@@ -588,10 +588,16 @@ const JoinToCreateProfileForm = () => {
             {(isChef || isOwner) && (
               <>
                 {isChef ? (
+                  <p className="mb-6 text-base font-bold text-black">
+                    To join, you must provide ONE of the following: Professional
+                    Email, LinkedIn Profile, or Proof of Employment
+                  </p>
+                ) : null}
+
+                {isChef ? (
                   <div className="mb-10">
                     <label className="form-label">
-                      Professional / Business Email (choose this, or LinkedIn, or
-                      proof of employment)
+                      Professional / Business Email
                     </label>
                     <input
                       type="email"
@@ -601,19 +607,12 @@ const JoinToCreateProfileForm = () => {
                       className="input-field"
                       onChange={handleChange}
                     />
-                    <p className="mt-2 text-sm text-gray-600">
-                      Provide one of these: a work email, a LinkedIn profile, or
-                      proof of employment.
-                    </p>
                   </div>
                 ) : null}
 
                 {isChef ? (
                   <div className="mb-10">
-                    <label className="form-label">
-                      LinkedIn Profile (choose this, or a work email, or proof of
-                      employment)
-                    </label>
+                    <label className="form-label">LinkedIn Profile</label>
                     <input
                       type="text"
                       name="linkedinUrl"
@@ -631,9 +630,6 @@ const JoinToCreateProfileForm = () => {
                       ? "Business Verification Documents"
                       : "Upload Proof of Employment"}{" "}
                     — documents and images (up to {APPLICATION_DOC_MAX_FILES})
-                    {isChef
-                      ? " (choose this, or a work email, or LinkedIn)"
-                      : ""}
                   </label>
                   {isChef ? (
                     <p className="mb-3 text-sm text-gray-600">
@@ -715,6 +711,13 @@ const JoinToCreateProfileForm = () => {
                     <p className="text-sm mt-2 text-red-600">{proofUploadError}</p>
                   ) : null}
                 </div>
+
+                {isChef ? (
+                  <p className="mb-4 text-base text-black">
+                    Don&apos;t have a professional email, LinkedIn, or proof of
+                    employment? Send us a note.
+                  </p>
+                ) : null}
 
                 {isChef ? (
                   <div className="mb-10">
